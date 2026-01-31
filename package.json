@@ -1,0 +1,19 @@
+{
+  "name": "pz-gof",
+  "version": "1.0.0",
+  "description": "Реалізація GOF патернів проєктування",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/examples/run-all.js",
+    "dev": "ts-node src/examples/run-all.ts"
+  },
+  "keywords": ["design-patterns", "gof", "typescript"],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0",
+    "ts-node": "^10.9.0"
+  }
+}
