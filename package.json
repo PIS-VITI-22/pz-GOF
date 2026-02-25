@@ -1,18 +1,35 @@
 {
-  "name": "pz-gof",
+  "name": "gof-patterns-supply-chain-security",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
-  "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+  "description": "Implementation of GoF Design Patterns in TypeScript with Supply-Chain Security context",
+  "main": "dist/index.js",
+   "scripts": {
+    "build": "tsc",
+    "clean": "rm -rf dist",
+    
+    "factory": "ts-node src/creational/factory-method.ts",
+    "builder": "ts-node src/creational/builder.ts",
+    "singleton": "ts-node src/creational/singleton.ts",
+    
+    "adapter": "ts-node src/structural/adapter.ts",
+    "decorator": "ts-node src/structural/decorator.ts",
+    "facade": "ts-node src/structural/facade.ts",
+    
+    "strategy": "ts-node src/behavioral/strategy.ts",
+    "observer": "ts-node src/behavioral/observer.ts",
+    "command": "ts-node src/behavioral/command.ts"
   },
-  "keywords": [],
+  "keywords": [
+    "design-patterns",
+    "gof",
+    "typescript",
+    "supply-chain-security"
+  ],
   "author": "",
-  "license": "ISC",
-  "type": "commonjs",
+  "license": "MIT",
   "devDependencies": {
-    "@types/node": "^25.2.3",
+    "@types/node": "^20.10.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
+    "typescript": "^5.3.3"
   }
 }
