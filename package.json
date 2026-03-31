@@ -1,0 +1,26 @@
+{
+  "name": "pz-gof",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/examples/run-all.js",
+    "single": "node dist/examples/run-single.js",
+    "strategy": "ts-node src/behavioral/strategy/example.ts",
+    "behavioral": "ts-node src/behavioral/observer/example.ts",
+    "structural": "ts-node src/structural/adapter/example.ts && ts-node src/structural/decorator/example.ts && ts-node src/structural/facade/example.ts",
+    "structural-all": "ts-node src/structural/adapter/example.ts && ts-node src/structural/decorator/example.ts && ts-node src/structural/facade/example.ts",
+    "facade": "ts-node src/structural/facade/example.ts",
+    "decorator": "ts-node src/structural/decorator/example.ts",
+    "adapter": "ts-node src/structural/adapter/example.ts",
+    "builder": "ts-node src/creational/builder/example.ts",
+    "factory-method": "ts-node src/creational/factory-method/example.ts",
+    "singleton": "ts-node src/creational/singleton/example.ts",
+    "creational": "ts-node src/creational/builder/example.ts && ts-node src/creational/factory-method/example.ts && ts-node src/creational/singleton/example.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^25.5.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.2"
+  }
+}
