@@ -16,11 +16,14 @@ export function runObserver(): void {
   const o1 = new ConcreteObserver('Observer1');
   const o2 = new ConcreteObserver('Observer2');
   const o3 = new ConcreteObserver('Observer3');
+  const o4 = new ConcreteObserver('Observer4');
 
   subject.attach(o1);
   subject.attach(o2);
   subject.attach(o3);
-  
+  subject.attach(o4);
+
+
   subject.state = 42;
   subject.notify();
 }
