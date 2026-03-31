@@ -1,82 +1,72 @@
-# Practical lesson pz-GOF  
-# Реалізація GOF патернів проєктування  
+# GOF Patterns (TypeScript)
 
-> У цьому занятті студенти отримують практичний досвід імплементації класичних патернів проєктування (GoF — Gang of Four).  
-> Мета — навчитися застосовувати породжувальні, структурні та поведінкові патерни для покращення архітектури програмних рішень.
+## Опис реалізації
 
+Реалізовано 6 патернів:
+- Породжувальні:
+  - `Factory Method` (`src/creational/factory-method`)
+  - `Builder` (`src/creational/builder`)
+  - `Singleton` (`src/creational/singleton`)
+- Структурні:
+  - `Adapter` (`src/structural/adapter`)
+  - `Facade` (`src/structural/facade`)
+  - `Decorator` (`src/structural/decorator`)
+- Поведінкові:
+  - `Strategy` (`src/behavioral/strategy`)
+  - `Observer` (`src/behavioral/observer`)
 
-## What need to do:
-* Ознайомитися з основними групами патернів GoF:
-  * Породжувальні (Creational)
-  * Структурні (Structural)
-  * Поведінкові (Behavioral)
-* Реалізувати:
-  * **2 породжувальні патерни** (наприклад: Factory Method, Abstract Factory, Builder, Singleton, Prototype)
-  * **2 структурні патерни** (наприклад: Adapter, Facade, Decorator, Composite, Proxy, Bridge)
-  * **2 поведінковий патерн** (наприклад: Strategy, Observer, Command, Iterator, Chain of Responsibility)
-* Продемонструвати роботу кожного патерна (консольний приклад або простий сценарій)
-* Пояснити, яку проблему вирішує кожен патерн
-* Порівняти, як патерни покращують архітектуру коду порівняно з «анти-прикладами»
-* Підготувати коротку документацію в README.md
+## Як запустити
 
+1. Встановити залежності (якщо потрібні):
 
-## Acceptance criteria
-* Використовуючи мову програмування Typescript
-* Реалізовано **мінімум 5 патернів**:
-  * 2 породжувальні
-  * 2 структурні
-  * 2 поведінковий
-* Кожен патерн:
-  * реалізований у окремій директорії  
-  * має зрозумілий приклад застосування  
-  * має коротке пояснення призначення  
-  * демонструє очікувану роботу (через console.log або unit-тест)
-* Код структурований за групами патернів
-* README.md містить:
-  * опис реалізованих патернів  
-  * приклади запуску  
-  * короткі висновки  
-* Самостійна робота виконана:
-  * додаткові патерни / додаткові приклади / альтернативні реалізації (опціонально)
-* Проєкт успішно запускається
-
-## Directory Structure
-
+```bash
+npm install
 ```
-├── pz-GOF
-│   ├── src
-│   │   ├── creational
-│   │   │   ├── factory-method
-│   │   │   ├── builder
-│   │   │   └── singleton
-│   │   ├── structural
-│   │   │   ├── adapter
-│   │   │   ├── facade
-│   │   │   └── decorator
-│   │   ├── behavioral
-│   │   │   ├── strategy
-│   │   │   └── observer
-│   ├── examples
-│   │   ├── run-all.ts
-│   ├── .editorconfig
-│   ├── .gitignore
-│   ├── package.json
-│   ├── README.md
-└──
 
+2. Зібрати проект:
+
+```bash
+npm run build
 ```
-## Useful links
 
-[Refactoring Guru — Патерни проєктування](https://refactoring.guru/uk/design-patterns)
+3. Запустити демонстрацію всіх патернів:
 
-[Design Patterns in JavaScript](https://www.patterns.dev/posts/classic-design-patterns/)
+```bash
+npm start
+```
 
-[Head First Design Patterns (book)](https://www.oreilly.com/library/view/head-first-design/0596007124/)
+4. Запустити окремий патерн (наприклад, observer):
 
-[JavaScript Design Patterns — Addy Osmani](https://addyosmani.com/resources/essentialjsdesignpatterns/book/)
+```bash
+npm run single observer
+```
 
-[Gang of Four (GoF) Patterns Overview](https://www.digitalocean.com/community/tutorials/gangs-of-four-gof-design-patterns)
+Доступні патерни: factory-method, builder, singleton, adapter, facade, decorator, strategy, observer.
 
-[Ти мусиш знати ці патерни проєктування!](https://www.youtube.com/watch?v=Dc6AEjHvpP8)
+## Що демонструється
 
-[abstract-factory-pattern](https://medium.com/@artemkhrenov/abstract-factory-pattern-implementation-in-javascript-7d05c99842b4)
+- `Factory Method`: вибір конкрентного класу через фабричний метод
+- `Builder`: поетапне складання складного продукту
+- `Singleton`: єдиний екземпляр класу з глобальної доступом
+- `Adapter`: прив’язка сумісності між різними інтерфейсами
+- `Facade`: спрощення підсистеми єдиним інтерфейсом
+- `Decorator`: динамічне додавання поведінки об’єкту
+- `Strategy`: перемикання алгоритмів під час виконання
+- `Observer`: підписка/повідомлення клієнтів про зміну стану
+
+## Порівняння з анти-прикладами
+
+1. Без `Factory Method` -> розривання клієнта через `new` конкретних класів. З патерном: замість `new ConcreteA()` загальний інтерфейс `Creator`.
+2. Без `Builder` -> нескінченні конструктори з параметрами. З патерном: м’яке, чітке складання етапів.
+3. Без `Singleton` -> глобальні змінні, розрив коду контролю стану. З патерном: один контрольований доступ.
+4. Без `Adapter` -> неінтероперабельність інтерфейсів. З патерном: адаптація для повторного коду.
+5. Без `Facade` -> клієнт жорстко залежить від великої системи. З патерном: клієнт працює через простий API.
+6. Без `Decorator` -> комбіновані підкласи для кожної комбінації. З патерном: складові обгортки.
+7. Без `Strategy` -> `if`/`switch` в коді логіки. З патерном: вибір алгоритму як об’єкт.
+8. Без `Observer` -> постійні опитування/жорстка зв’язка. З патерном: розв’язка через підписку.
+
+## Висновки
+
+- Групування патернів спрощує підтримку коду.
+- Всі приклади в `src/*` незалежні й легко розширювані.
+- Запуск проекту проводить швидку валідацію роботи кожного патерна через console.log.
