@@ -1,0 +1,14 @@
+{
+  "name": "pz-gof",
+  "version": "1.0.0",
+  "description": "GOF Patterns Implementation",
+  "main": "index.js",
+  "scripts": {
+    "start": "ts-node examples/run-all.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "ts-node": "^10.9.1",
+    "typescript": "^5.0.0"
+  }
+}
