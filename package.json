@@ -1,0 +1,38 @@
+{
+  "name": "pz-gof",
+  "version": "1.0.0",
+  "description": "> У цьому занятті студенти отримують практичний досвід імплементації класичних патернів проєктування (GoF — Gang of Four).  \r > Мета — навчитися застосовувати породжувальні, структурні та поведінкові патерни для покращення архітектури програмних рішень.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "ts-node src/examples/run-all.ts",
+    "decorator":     "ts-node src/structural/decorator/index.ts",
+    "adapter":       "ts-node src/structural/adapter/index.ts",
+    "observer":      "ts-node src/behavioral/observer/index.ts",
+    "strategy":      "ts-node src/behavioral/strategy/index.ts",
+    "builder":       "ts-node src/creational/builder/index.ts",
+    "factory-method":"ts-node src/creational/factory-method/index.ts",
+    "dev": "ts-node"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PIS-VITI-22/pz-GOF.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/PIS-VITI-22/pz-GOF/issues"
+  },
+  "homepage": "https://github.com/PIS-VITI-22/pz-GOF#readme",
+  "devDependencies": {
+    "@types/node": "^25.2.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+
+
+}
+
+
