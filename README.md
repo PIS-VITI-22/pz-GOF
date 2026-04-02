@@ -1,82 +1,23 @@
-# Practical lesson pz-GOF  
-# Реалізація GOF патернів проєктування  
+# Реалізація GOF патернів проєктування (TypeScript)
 
-> У цьому занятті студенти отримують практичний досвід імплементації класичних патернів проєктування (GoF — Gang of Four).  
-> Мета — навчитися застосовувати породжувальні, структурні та поведінкові патерни для покращення архітектури програмних рішень.
+Цей проєкт містить практичну реалізацію 6 класичних патернів проєктування (GoF) мовою TypeScript.
 
+## Реалізовані патерни
 
-## What need to do:
-* Ознайомитися з основними групами патернів GoF:
-  * Породжувальні (Creational)
-  * Структурні (Structural)
-  * Поведінкові (Behavioral)
-* Реалізувати:
-  * **2 породжувальні патерни** (наприклад: Factory Method, Abstract Factory, Builder, Singleton, Prototype)
-  * **2 структурні патерни** (наприклад: Adapter, Facade, Decorator, Composite, Proxy, Bridge)
-  * **2 поведінковий патерн** (наприклад: Strategy, Observer, Command, Iterator, Chain of Responsibility)
-* Продемонструвати роботу кожного патерна (консольний приклад або простий сценарій)
-* Пояснити, яку проблему вирішує кожен патерн
-* Порівняти, як патерни покращують архітектуру коду порівняно з «анти-прикладами»
-* Підготувати коротку документацію в README.md
+### Породжувальні (Creational)
+1. **Factory Method** - Вирішує проблему створення об'єктів без вказування їхніх конкретних класів. Покращує архітектуру, позбавляючи код від жорсткої прив'язки до конкретних класів (анти-приклад: використання `new ClassName()` всюди в бізнес-логіці).
+2. **Builder** - Дозволяє створювати складні об'єкти крок за кроком. Вирішує проблему "телескопічного конструктора" (анти-приклад: `new House(4, 2, true, false, true, ...)`).
 
+### Структурні (Structural)
+3. **Adapter** - Дозволяє об'єктам з несумісними інтерфейсами працювати разом. Вирішує проблему інтеграції стороннього коду без його зміни.
+4. **Facade** - Надає простий інтерфейс до складної системи класів. Зменшує зв'язність між клієнтом і складною підсистемою.
 
-## Acceptance criteria
-* Використовуючи мову програмування Typescript
-* Реалізовано **мінімум 5 патернів**:
-  * 2 породжувальні
-  * 2 структурні
-  * 2 поведінковий
-* Кожен патерн:
-  * реалізований у окремій директорії  
-  * має зрозумілий приклад застосування  
-  * має коротке пояснення призначення  
-  * демонструє очікувану роботу (через console.log або unit-тест)
-* Код структурований за групами патернів
-* README.md містить:
-  * опис реалізованих патернів  
-  * приклади запуску  
-  * короткі висновки  
-* Самостійна робота виконана:
-  * додаткові патерни / додаткові приклади / альтернативні реалізації (опціонально)
-* Проєкт успішно запускається
+### Поведінкові (Behavioral)
+5. **Strategy** - Дозволяє змінювати поведінку об'єкта під час виконання програми. Вирішує проблему великої кількості умовних операторів (`if/else` або `switch`) для вибору алгоритму.
+6. **Observer** - Створює механізм підписки для сповіщення об'єктів про події. Вирішує проблему жорсткої залежності між об'єктами, коли одному потрібно знати про зміни в іншому (анти-приклад: постійне опитування стану - polling).
 
-## Directory Structure
+## Запуск проєкту
 
-```
-├── pz-GOF
-│   ├── src
-│   │   ├── creational
-│   │   │   ├── factory-method
-│   │   │   ├── builder
-│   │   │   └── singleton
-│   │   ├── structural
-│   │   │   ├── adapter
-│   │   │   ├── facade
-│   │   │   └── decorator
-│   │   ├── behavioral
-│   │   │   ├── strategy
-│   │   │   └── observer
-│   ├── examples
-│   │   ├── run-all.ts
-│   ├── .editorconfig
-│   ├── .gitignore
-│   ├── package.json
-│   ├── README.md
-└──
-
-```
-## Useful links
-
-[Refactoring Guru — Патерни проєктування](https://refactoring.guru/uk/design-patterns)
-
-[Design Patterns in JavaScript](https://www.patterns.dev/posts/classic-design-patterns/)
-
-[Head First Design Patterns (book)](https://www.oreilly.com/library/view/head-first-design/0596007124/)
-
-[JavaScript Design Patterns — Addy Osmani](https://addyosmani.com/resources/essentialjsdesignpatterns/book/)
-
-[Gang of Four (GoF) Patterns Overview](https://www.digitalocean.com/community/tutorials/gangs-of-four-gof-design-patterns)
-
-[Ти мусиш знати ці патерни проєктування!](https://www.youtube.com/watch?v=Dc6AEjHvpP8)
-
-[abstract-factory-pattern](https://medium.com/@artemkhrenov/abstract-factory-pattern-implementation-in-javascript-7d05c99842b4)
+1. Встановіть залежності:
+   ```bash
+   npm install
