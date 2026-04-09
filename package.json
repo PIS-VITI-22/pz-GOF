@@ -1,0 +1,17 @@
+{
+  "name": "pz-gof",
+  "version": "1.0.0",
+  "description": "GoF patterns in TypeScript",
+  "main": "dist/examples/run-all.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "ts-node examples/run-all.ts",
+    "dev": "ts-node examples/run-all.ts"
+  },
+  "keywords": ["gof", "patterns", "typescript"],
+  "license": "MIT",
+  "devDependencies": {
+    "ts-node": "^10.9.2",
+    "typescript": "^5.8.3"
+  }
+}
