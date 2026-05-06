@@ -1,6 +1,6 @@
 class CardPayment:
     def pay(self, amount):
-        return f"Card payment {amount} (Дубров ВІТІ 3201)"
+        return f"Card payment {amount} (ВІТІ 3201)"
 
 
 class CashPayment:
