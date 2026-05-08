@@ -4,41 +4,97 @@
 > У цьому занятті студенти отримують практичний досвід імплементації класичних патернів проєктування (GoF — Gang of Four).  
 > Мета — навчитися застосовувати породжувальні, структурні та поведінкові патерни для покращення архітектури програмних рішень.
 
+---
 
-## What need to do:
-* Ознайомитися з основними групами патернів GoF:
-  * Породжувальні (Creational)
-  * Структурні (Structural)
-  * Поведінкові (Behavioral)
-* Реалізувати:
-  * **2 породжувальні патерни** (наприклад: Factory Method, Abstract Factory, Builder, Singleton, Prototype)
-  * **2 структурні патерни** (наприклад: Adapter, Facade, Decorator, Composite, Proxy, Bridge)
-  * **2 поведінковий патерн** (наприклад: Strategy, Observer, Command, Iterator, Chain of Responsibility)
-* Продемонструвати роботу кожного патерна (консольний приклад або простий сценарій)
-* Пояснити, яку проблему вирішує кожен патерн
-* Порівняти, як патерни покращують архітектуру коду порівняно з «анти-прикладами»
-* Підготувати коротку документацію в README.md
+## Реалізовані патерни
 
+Домен: **система управління автомобілями**
 
-## Acceptance criteria
-* Використовуючи мову програмування Typescript
-* Реалізовано **мінімум 5 патернів**:
-  * 2 породжувальні
-  * 2 структурні
-  * 2 поведінковий
-* Кожен патерн:
-  * реалізований у окремій директорії  
-  * має зрозумілий приклад застосування  
-  * має коротке пояснення призначення  
-  * демонструє очікувану роботу (через console.log або unit-тест)
-* Код структурований за групами патернів
-* README.md містить:
-  * опис реалізованих патернів  
-  * приклади запуску  
-  * короткі висновки  
-* Самостійна робота виконана:
-  * додаткові патерни / додаткові приклади / альтернативні реалізації (опціонально)
-* Проєкт успішно запускається
+### Породжувальні (Creational)
+
+#### Builder — `src/creational/builder/`
+Дозволяє будувати складний об'єкт `Car` крок за кроком.  
+Без Builder: конструктор з 5+ параметрами важко читати.  
+З Builder: кожне поле встановлюється зрозумілим методом.
+
+```typescript
+const car = new CarBuilder()
+  .setBrand('Toyota')
+  .setModel('Camry')
+  .setColor('Black')
+  .setEngine('2.5L V4')
+  .setSeats(5)
+  .build();
+```
+
+#### Singleton — `src/creational/singleton/`
+`GarageRegistry` існує в одному екземплярі на весь додаток.  
+Корисно, коли потрібен один спільний реєстр/сховище.
+
+```typescript
+const garage = GarageRegistry.getInstance();
+garage.addCar('Toyota Camry');
+```
+
+---
+
+### Структурні (Structural)
+
+#### Decorator — `src/structural/decorator/`
+Додає нові функції (`GPS`, `Sunroof`) до `BasicCar` без зміни класу.  
+Можна накладати декілька декораторів.
+
+```typescript
+const car = new SunroofDecorator(new GpsDecorator(new BasicCar()));
+console.log(car.getDescription()); // Basic car + GPS + Sunroof
+console.log(car.getPrice());       // 11700
+```
+
+#### Adapter — `src/structural/adapter/`
+`OldEngine` має методи `startOldWay()` / `stopOldWay()`.  
+`EngineAdapter` адаптує їх до сучасного інтерфейсу `start()` / `stop()`.
+
+```typescript
+const engine: IEngine = new EngineAdapter();
+engine.start(); // викликає startOldWay() всередині
+```
+
+---
+
+### Поведінкові (Behavioral)
+
+#### Strategy — `src/behavioral/strategy/`
+`Navigator` може використовувати різні стратегії маршруту:  
+`CityDriveStrategy` (60 км/год) або `HighwayDriveStrategy` (120 км/год).
+
+```typescript
+const nav = new Navigator(new CityDriveStrategy());
+nav.navigate('City Center');
+nav.setStrategy(new HighwayDriveStrategy());
+nav.navigate('Airport');
+```
+
+#### Observer — `src/behavioral/observer/`
+`CarAlarm` сповіщає всіх підписників про події (рух, відкриття дверей).  
+Підписників можна додавати та видаляти.
+
+```typescript
+alarm.subscribe(owner);
+alarm.subscribe(security);
+alarm.trigger('Motion detected'); // сповіщає обох
+alarm.unsubscribe(security);
+alarm.trigger('Door opened');     // сповіщає лише owner
+```
+
+---
+
+## Запуск
+
+```bash
+npm install
+npm run start   # демо всіх патернів
+npm test        # unit-тести
+```
 
 ## Directory Structure
 
@@ -46,26 +102,26 @@
 ├── pz-GOF
 │   ├── src
 │   │   ├── creational
-│   │   │   ├── factory-method
 │   │   │   ├── builder
 │   │   │   └── singleton
 │   │   ├── structural
 │   │   │   ├── adapter
-│   │   │   ├── facade
 │   │   │   └── decorator
 │   │   ├── behavioral
 │   │   │   ├── strategy
 │   │   │   └── observer
 │   ├── examples
 │   │   ├── run-all.ts
-│   ├── .editorconfig
-│   ├── .gitignore
+│   ├── tests
+│   │   ├── patterns.spec.ts
+│   ├── jest.config.js
 │   ├── package.json
+│   ├── tsconfig.json
 │   ├── README.md
 └──
-
 ```
-## Useful links
+
+## Корисні посилання
 
 [Refactoring Guru — Патерни проєктування](https://refactoring.guru/uk/design-patterns)
 
@@ -76,7 +132,3 @@
 [JavaScript Design Patterns — Addy Osmani](https://addyosmani.com/resources/essentialjsdesignpatterns/book/)
 
 [Gang of Four (GoF) Patterns Overview](https://www.digitalocean.com/community/tutorials/gangs-of-four-gof-design-patterns)
-
-[Ти мусиш знати ці патерни проєктування!](https://www.youtube.com/watch?v=Dc6AEjHvpP8)
-
-[abstract-factory-pattern](https://medium.com/@artemkhrenov/abstract-factory-pattern-implementation-in-javascript-7d05c99842b4)
