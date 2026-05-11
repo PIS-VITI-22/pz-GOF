@@ -1,82 +1,59 @@
-# Practical lesson pz-GOF  
-# Реалізація GOF патернів проєктування  
-
-> У цьому занятті студенти отримують практичний досвід імплементації класичних патернів проєктування (GoF — Gang of Four).  
-> Мета — навчитися застосовувати породжувальні, структурні та поведінкові патерни для покращення архітектури програмних рішень.
-
-
-## What need to do:
-* Ознайомитися з основними групами патернів GoF:
-  * Породжувальні (Creational)
-  * Структурні (Structural)
-  * Поведінкові (Behavioral)
-* Реалізувати:
-  * **2 породжувальні патерни** (наприклад: Factory Method, Abstract Factory, Builder, Singleton, Prototype)
-  * **2 структурні патерни** (наприклад: Adapter, Facade, Decorator, Composite, Proxy, Bridge)
-  * **2 поведінковий патерн** (наприклад: Strategy, Observer, Command, Iterator, Chain of Responsibility)
-* Продемонструвати роботу кожного патерна (консольний приклад або простий сценарій)
-* Пояснити, яку проблему вирішує кожен патерн
-* Порівняти, як патерни покращують архітектуру коду порівняно з «анти-прикладами»
-* Підготувати коротку документацію в README.md
-
-
-## Acceptance criteria
-* Використовуючи мову програмування Typescript
-* Реалізовано **мінімум 5 патернів**:
-  * 2 породжувальні
-  * 2 структурні
-  * 2 поведінковий
-* Кожен патерн:
-  * реалізований у окремій директорії  
-  * має зрозумілий приклад застосування  
-  * має коротке пояснення призначення  
-  * демонструє очікувану роботу (через console.log або unit-тест)
-* Код структурований за групами патернів
-* README.md містить:
-  * опис реалізованих патернів  
-  * приклади запуску  
-  * короткі висновки  
-* Самостійна робота виконана:
-  * додаткові патерни / додаткові приклади / альтернативні реалізації (опціонально)
-* Проєкт успішно запускається
-
-## Directory Structure
-
+Practical lesson pz-GOF
+Реалізація GOF патернів проєктування
+> У цьому проєкті реалізовано кілька класичних патернів дизайну у TypeScript з прикладами запуску.
+Реалізовані патерни
+Породжувальні (Creational)
+Factory Method — `src/creational/factory-method/DialogFactory.ts`
+Singleton — `src/creational/singleton/LoggerSingleton.ts`
+Структурні (Structural)
+Adapter — `src/structural/adapter/SocketAdapter.ts`
+Facade — `src/structural/facade/NotificationFacade.ts`
+Поведінкові (Behavioral)
+Strategy — `src/behavioral/strategy/CompressionStrategy.ts`
+Observer — `src/behavioral/observer/NewsPublisher.ts`
+Як запустити
+Встановіть залежності:
+```bash
+npm install
 ```
-├── pz-GOF
-│   ├── src
-│   │   ├── creational
-│   │   │   ├── factory-method
-│   │   │   ├── builder
-│   │   │   └── singleton
-│   │   ├── structural
-│   │   │   ├── adapter
-│   │   │   ├── facade
-│   │   │   └── decorator
-│   │   ├── behavioral
-│   │   │   ├── strategy
-│   │   │   └── observer
-│   ├── examples
-│   │   ├── run-all.ts
-│   ├── .editorconfig
-│   ├── .gitignore
-│   ├── package.json
-│   ├── README.md
-└──
-
+Запустіть приклади:
+```bash
+npm start
 ```
-## Useful links
-
-[Refactoring Guru — Патерни проєктування](https://refactoring.guru/uk/design-patterns)
-
-[Design Patterns in JavaScript](https://www.patterns.dev/posts/classic-design-patterns/)
-
-[Head First Design Patterns (book)](https://www.oreilly.com/library/view/head-first-design/0596007124/)
-
-[JavaScript Design Patterns — Addy Osmani](https://addyosmani.com/resources/essentialjsdesignpatterns/book/)
-
-[Gang of Four (GoF) Patterns Overview](https://www.digitalocean.com/community/tutorials/gangs-of-four-gof-design-patterns)
-
-[Ти мусиш знати ці патерни проєктування!](https://www.youtube.com/watch?v=Dc6AEjHvpP8)
-
-[abstract-factory-pattern](https://medium.com/@artemkhrenov/abstract-factory-pattern-implementation-in-javascript-7d05c99842b4)
+Або зберіть TypeScript:
+```bash
+npm run build
+```
+Що робить кожен патерн
+Factory Method
+Створює об’єкт `Button` через абстрактну фабрику `Dialog`. Це дозволяє змінювати тип створюваного об’єкта без зміни клієнтського коду.
+Singleton
+Гарантує, що клас `LoggerSingleton` має лише один екземпляр у додатку, який зберігає історію логів.
+Adapter
+Адаптує інтерфейс `LegacySocket` до нового інтерфейсу `NetworkClient` без зміни старого коду.
+Facade
+Надає спрощений інтерфейс для відправки повідомлень через декілька сервісів (`EmailService`, `SMSService`).
+Strategy
+Дозволяє динамічно змінювати алгоритм стиснення, використовуючи `ZipCompressionStrategy` та `RarCompressionStrategy`.
+Observer
+Підписники отримують повідомлення від `NewsPublisher`, що демонструє механізм сповіщення багатьох об’єктів.
+Структура проєкту
+```
+├── src
+│   ├── creational
+│   │   ├── factory-method
+│   │   └── singleton
+│   ├── structural
+│   │   ├── adapter
+│   │   └── facade
+│   ├── behavioral
+│   │   ├── strategy
+│   │   └── observer
+├── examples
+│   └── run-all.ts
+├── package.json
+├── tsconfig.json
+├── .gitignore
+```
+Висновок
+Проєкт реалізує мінімум шість патернів GoF: два породжувальні, два структурні та два поведінкові. Кожен патерн має окрему реалізацію та приклад запуску.
